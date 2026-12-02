@@ -20,6 +20,7 @@ Node.js 22.23.4 or later (the GitHub Actions build uses Node 24) and npm.
 | `npm run preview` | Serves `dist/` at `http://localhost:4321/my-portafolio/`. Stop it with `npx astro preview stop`. |
 | `npx astro check` | Type-checks the components and the content files. |
 | `npm test` | Builds the site and runs the checks in `tests/` against `dist/`. |
+| `npm run og` | Builds the site and renders the Open Graph images into `public/`. |
 
 ## Updating the content
 
@@ -44,6 +45,42 @@ After every new FlowCV export:
    leaves no copy for that PDF.
 2. Copy the two `_WEB` files it writes into `public/cv/`.
 3. Check that the courses in the PDFs still match the ones in `src/i18n/`.
+
+## Open Graph image
+
+When a link to the site is shared on LinkedIn, WhatsApp or X, the card shows
+`public/og-en.png` or `public/og-es.png`, depending on the page. Both are text-only PNGs of
+1200×630 with the short name, the headline and the site URL, rendered by
+`scripts/make-og.mjs` from the `<title>` of the built pages.
+
+Run `npm run og` whenever the name or the headline changes in `src/i18n/en.ts` or
+`src/i18n/es.ts`, then commit the two PNGs. The images are not rendered during `npm run build`
+or by the deploy workflow, so an outdated image stays online until this is done.
+
+The script needs Google Chrome. It looks for it at
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; on other systems, point the
+`CHROME` variable to the binary:
+
+```sh
+CHROME=/usr/bin/google-chrome npm run og
+```
+
+It prints `OK` for each language, or the reason it failed. A failed language keeps its previous
+PNG and the script exits with a non-zero code.
+
+## Google Search Console
+
+The property `https://edescalona.github.io/my-portafolio/` is verified with the HTML file
+`public/google3bbeb554a7094783.html`. Never delete or edit it: Google checks it again from time
+to time, and the property stops being verified once the file is gone.
+
+After the first deployment that includes the file:
+
+1. In Search Console, open the property and press "Verify" ("Verificar" in Spanish).
+2. In Sitemaps, submit `sitemap-index.xml`. Its status should become "Success" ("Correcto").
+
+The sitemap is generated on every build by `@astrojs/sitemap` and lists both languages, so new
+pages appear in it without further changes.
 
 ## URL and base path
 

@@ -69,6 +69,104 @@ test('hreflang and canonical are absolute', () => {
   }
 });
 
+test('sitemap with both locales', () => {
+  const index = read('sitemap-index.xml');
+  const sitemaps = [...index.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(sitemaps, [`${SITE}sitemap-0.xml`]);
+
+  const urlset = read('sitemap-0.xml');
+  const urls = [...urlset.matchAll(/<url>(.*?)<\/url>/gs)].map((match) => match[1]);
+  const pageUrls = { en: SITE, es: `${SITE}es/` };
+  assert.deepEqual(
+    urls.map((url) => url.match(/<loc>([^<]*)<\/loc>/)?.[1]),
+    [pageUrls.en, pageUrls.es],
+  );
+  for (const url of urls) {
+    const alternates = Object.fromEntries(
+      tags(url, 'xhtml:link').map((attrs) => [attrs.hreflang, attrs.href]),
+    );
+    assert.deepEqual(alternates, pageUrls);
+  }
+  for (const xml of [index, urlset]) {
+    assert.doesNotMatch(xml, /google[0-9a-f]+\.html|\.png/, 'sitemap lists a non-page file');
+  }
+});
+
+test('sitemap link in head', () => {
+  for (const html of Object.values(pages)) {
+    const links = tags(html, 'link').filter((attrs) => attrs.rel === 'sitemap');
+    assert.equal(links.length, 1);
+    assert.equal(links[0].href, `${BASE}sitemap-index.xml`);
+  }
+});
+
+// Raw text of every <script type="application/ld+json"> in a page.
+const jsonLd = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((match) => match[1]);
+
+test('person structured data', () => {
+  const expected = {
+    en: { url: SITE, jobTitle: 'Senior Odoo Developer · Full Stack' },
+    es: { url: `${SITE}es/`, jobTitle: 'Desarrollador Odoo Senior · Full Stack' },
+  };
+  for (const [locale, html] of Object.entries(pages)) {
+    const scripts = jsonLd(html);
+    assert.equal(scripts.length, 1, `${locale} has ${scripts.length} JSON-LD scripts`);
+    const person = JSON.parse(scripts[0]);
+    const canonical = tags(html, 'link').find((attrs) => attrs.rel === 'canonical').href;
+    assert.equal(person['@context'], 'https://schema.org');
+    assert.equal(person['@type'], 'Person');
+    assert.equal(person.name, 'Edilio Daciel Escalona Almira');
+    assert.equal(person.alternateName, 'Edilio Escalona Almira');
+    assert.equal(person.jobTitle, expected[locale].jobTitle);
+    assert.equal(person.url, expected[locale].url);
+    assert.equal(person.url, canonical);
+    assert.deepEqual(person.address, {
+      '@type': 'PostalAddress',
+      addressLocality: 'Quito',
+      addressCountry: 'EC',
+    });
+    assert.deepEqual(person.sameAs, [
+      'https://www.linkedin.com/in/edilio-escalona-almira-bb3241151',
+      'https://github.com/edescalona',
+    ]);
+    assert.deepEqual(person.knowsAbout, [
+      'Odoo', 'Python', 'JavaScript', 'PostgreSQL', 'OWL', 'OCA',
+      'Payment gateway integration', 'Electronic invoicing',
+      'React', 'Next.js', 'Docker', 'n8n', 'REST APIs', 'SOAP',
+    ]);
+  }
+});
+
+test('structured data without email', () => {
+  for (const html of Object.values(pages)) {
+    for (const raw of jsonLd(html)) {
+      assert.equal('email' in JSON.parse(raw), false);
+      assert.doesNotMatch(raw, /ediliodaciel@gmail\.com|@gmail/);
+    }
+  }
+});
+
+test('og images in dist', () => {
+  const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  for (const name of ['og-en.png', 'og-es.png']) {
+    const built = readFileSync(join(DIST, name));
+    assert.ok(built.subarray(0, 8).equals(signature), `${name} is not a PNG`);
+    assert.equal(built.toString('latin1', 12, 16), 'IHDR');
+    assert.equal(built.readUInt32BE(16), 1200, `${name} width`);
+    assert.equal(built.readUInt32BE(20), 630, `${name} height`);
+    assert.ok(built.equals(readFileSync(join(PUBLIC, name))), `${name} differs from public/`);
+  }
+});
+
+// Google checks this file again from time to time; deleting it unverifies the property.
+test('search console verification file', () => {
+  const name = 'google3bbeb554a7094783.html';
+  const source = readFileSync(join(PUBLIC, name));
+  assert.equal(source.toString('utf8'), `google-site-verification: ${name}`);
+  assert.ok(readFileSync(join(DIST, name)).equals(source), `dist/${name} differs from public/`);
+});
+
 test('language switch links', () => {
   const hrefs = (html) => tags(html, 'a').map((attrs) => attrs.href);
   assert.ok(hrefs(pages.en).includes(`${BASE}es/`));
@@ -100,6 +198,21 @@ test('meta tags per locale', () => {
     assert.equal(meta(html, 'property', 'og:description'), meta(html, 'name', 'description'));
     assert.equal(meta(html, 'property', 'og:type'), 'website');
     assert.equal(meta(html, 'property', 'og:url'), want.url);
+  }
+});
+
+test('og image meta per locale', () => {
+  const alt = {
+    en: 'Edilio Escalona Almira, Senior Odoo Developer · Full Stack',
+    es: 'Edilio Escalona Almira, Desarrollador Odoo Senior · Full Stack',
+  };
+  for (const [locale, html] of Object.entries(pages)) {
+    assert.equal(meta(html, 'property', 'og:image'), `${SITE}og-${locale}.png`);
+    assert.equal(meta(html, 'property', 'og:image:width'), '1200');
+    assert.equal(meta(html, 'property', 'og:image:height'), '630');
+    assert.equal(meta(html, 'property', 'og:image:type'), 'image/png');
+    assert.equal(meta(html, 'property', 'og:image:alt'), alt[locale]);
+    assert.equal(meta(html, 'name', 'twitter:card'), 'summary_large_image');
   }
 });
 
@@ -166,7 +279,6 @@ test('text-only hero without images', () => {
   for (const file of htmlFiles()) {
     const html = readFileSync(file, 'utf8');
     assert.equal(tags(html, 'img').length, 0, `${relative(DIST, file)} has an <img>`);
-    assert.equal(meta(html, 'property', 'og:image'), undefined, `${relative(DIST, file)} has og:image`);
   }
   const expected = {
     en: { headline: 'Senior Odoo Developer · Full Stack', cv: 'Download CV' },

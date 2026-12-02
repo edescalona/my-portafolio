@@ -8,6 +8,7 @@ export const es = {
       'Desarrollador Odoo Senior y Full Stack: módulos a medida, migraciones, pasarelas de pago '
       + 'y facturación electrónica para Ecuador, Guatemala, Panamá y El Salvador. Contribuidor '
       + 'activo de la OCA.',
+    ogImageAlt: 'Edilio Escalona Almira, Desarrollador Odoo Senior · Full Stack',
   },
   ui: {
     about: 'Sobre mí',

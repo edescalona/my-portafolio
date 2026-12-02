@@ -23,7 +23,7 @@ const sections = [
 ] as const;
 ---
 
-<Base locale={locale} meta={content.meta}>
+<Base locale={locale} meta={content.meta} headline={content.headline}>
   <Header locale={locale} ui={content.ui} sections={sections} />
   <main class="mx-auto max-w-4xl px-4">
     <Hero content={content} />

@@ -7,6 +7,7 @@ export const en = {
     description:
       'Senior Odoo and Full Stack Developer: custom modules, migrations, payment gateways '
       + 'and e-invoicing for Ecuador, Guatemala, Panama and El Salvador. Active OCA contributor.',
+    ogImageAlt: 'Edilio Escalona Almira, Senior Odoo Developer · Full Stack',
   },
   ui: {
     about: 'About',

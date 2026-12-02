@@ -31,7 +31,7 @@ export type Course = {
 };
 
 export type Content = {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; ogImageAlt: string };
   ui: Record<'about' | 'projects' | 'experience' | 'skills' | 'education' | 'courses'
     | 'contact' | 'downloadCv' | 'present' | 'inProgress' | 'completed'
     | 'toggleTheme' | 'switchLanguage' | 'environment', string>;

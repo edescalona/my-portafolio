@@ -36,7 +36,7 @@ const sections = [
         {id === 'skills' && <Skills groups={content.skills} />}
         {id === 'education' && <Education entries={content.education} ui={content.ui} />}
         {id === 'courses' && <Courses courses={content.courses} ui={content.ui} />}
-        {id === 'contact' && <Contact />}
+        {id === 'contact' && <Contact ui={content.ui} />}
       </section>
     ))}
   </main>

@@ -17,6 +17,7 @@ export const en = {
     education: 'Education',
     courses: 'Courses',
     contact: 'Contact',
+    email: 'Email',
     downloadCv: 'Download CV',
     present: 'Present',
     inProgress: 'In progress',
@@ -45,7 +46,7 @@ export const en = {
         + 'void, reversal and inquiry operations, plus migration to Odoo 17. Server-side proxy to '
         + 'work around the gateway’s lack of CORS support, and QA validation with Visa credit, '
         + 'Visa debit and Mastercard.',
-      tags: ['Odoo 16→17', 'OWL', 'REST', 'CORS proxy'],
+      tags: ['Odoo 16 → 17', 'OWL', 'REST', 'CORS proxy'],
     },
     {
       id: 'dte-sv',
@@ -294,8 +295,8 @@ export const en = {
       group: 'Integrations',
       items: [
         'REST and SOAP APIs',
-        'payment gateways (Fiserv, Getnet, Stripe, QPayPro)',
-        'e-invoicing (INFILE, DIGIFACT, El Salvador Hacienda, Ecuador SRI)',
+        'Payment gateways (Fiserv, Getnet, Stripe, QPayPro)',
+        'E-invoicing (INFILE, DIGIFACT, El Salvador Hacienda, Ecuador SRI)',
       ],
     },
     {

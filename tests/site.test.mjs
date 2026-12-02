@@ -135,7 +135,7 @@ test('contact links and no phone', () => {
   for (const html of Object.values(pages)) {
     const hrefs = tags(section(html, 'contact'), 'a').map((attrs) => attrs.href);
     assert.ok(hrefs.includes('mailto:ediliodaciel@gmail.com'));
-    assert.ok(hrefs.includes('https://www.linkedin.com/in/edilio-escalona-almira'));
+    assert.ok(hrefs.includes('https://www.linkedin.com/in/edilio-escalona-almira-bb3241151'));
     assert.ok(hrefs.includes('https://github.com/edescalona'));
   }
   // Nine or more digits in a row, spaced or not, read as a phone number. The test

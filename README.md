@@ -94,12 +94,89 @@ If the repository is renamed, three places change with it:
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site with `withastro/action` and publishes it with
-`actions/deploy-pages` on every push to `master`. It can also be started by hand from the
-Actions tab.
+`.github/workflows/deploy.yml` runs the tests, builds the site with `withastro/action` and
+publishes it with `actions/deploy-pages` on every push to `master`. It can also be started by
+hand from the Actions tab. If the tests fail, nothing is built or published (see
+[Continuous integration](#continuous-integration)).
 
 First deployment, on `edescalona/my-portafolio`:
 
 1. In Settings → Pages, set Source to "GitHub Actions".
 2. Push the branch and open a pull request against `master`.
 3. Merge the pull request; the workflow publishes the site.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` has a single job, `test`, which runs on Node 24 with `npm ci`,
+`npm test` and `npx astro check`. It runs:
+
+- on every pull request against `master`. A new push to the same pull request cancels the run
+  still in progress;
+- before every deployment, called from `deploy.yml`. The deploy runs `test`, then `build`, then
+  `deploy`, so a red test stops it before anything is published. These runs are never cancelled.
+
+The pull request shows the result as a check named `test`. The ruleset `protect-master` requires
+that check to pass before a pull request can be merged. If the job is renamed, change the
+required check in the ruleset at the same time; otherwise the ruleset waits for a check that
+never runs and no pull request can be merged.
+
+### Ruleset `protect-master`
+
+The ruleset requires a pull request with no approvals (nobody else can approve the owner's pull
+requests in a personal repository) and the `test` check. It also blocks deleting `master` and
+force pushes. Admins keep the pull request bypass, to merge in an emergency such as GitHub
+Actions being down; they still cannot push to `master` directly.
+
+GitHub only offers a check as required once it has run at least once, so the ruleset is set up
+after the first pull request that runs `ci.yml`.
+
+On the web, in Settings → Rules → Rulesets → `protect-master`:
+
+1. Under "Require a pull request before merging", set "Required approvals" to 0.
+2. Tick "Require status checks to pass", press "Add checks", search for `test` and pick the one
+   from GitHub Actions.
+3. Press "Save changes".
+
+Or with the GitHub CLI. The `PUT` replaces the whole ruleset, so the command carries every rule,
+not only the new ones:
+
+```sh
+gh api -X PUT repos/edescalona/my-portafolio/rulesets/28536696 --input - <<'EOF'
+{
+  "name": "protect-master",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "bypass_actors": [
+    { "actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "pull_request" }
+  ],
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "allowed_merge_methods": ["merge", "squash", "rebase"],
+        "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "require_last_push_approval": false,
+        "required_approving_review_count": 0,
+        "required_review_thread_resolution": false,
+        "required_reviewers": []
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [{ "context": "test", "integration_id": 15368 }]
+      }
+    }
+  ]
+}
+EOF
+```
+
+Check the result with `gh api repos/edescalona/my-portafolio/rulesets/28536696`.

@@ -478,3 +478,45 @@ test('deploy workflow', () => {
   assert.match(workflow, /uses: withastro\/action@v\d+/);
   assert.match(workflow, /uses: actions\/deploy-pages@v\d+/);
 });
+
+// The ruleset of master requires a check named `test`, so the job keeps that name.
+test('ci workflow', () => {
+  const ci = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  assert.match(ci, /^on:\n {2}pull_request:\n {4}branches: \[master\]\n {2}workflow_call:\n\n/m);
+  assert.match(ci, /^permissions:\n {2}contents: read\n\n/m);
+
+  const concurrency = ci.match(/^concurrency:\n((?: {2}.*\n)+)/m)?.[1] ?? '';
+  assert.ok(
+    concurrency.includes("group: ${{ github.event_name == 'pull_request' && "
+      + "format('ci-{0}', github.head_ref) || format('ci-{0}', github.run_id) }}"),
+    'concurrency group by head_ref on pull requests and by run_id otherwise',
+  );
+  assert.match(concurrency, /^ {2}cancel-in-progress: true$/m);
+
+  const jobs = ci.slice(ci.indexOf('\njobs:\n'));
+  assert.deepEqual([...jobs.matchAll(/^ {2}([\w-]+):$/gm)].map((match) => match[1]), ['test']);
+  assert.match(jobs, /^ {4}runs-on: ubuntu-latest$/m);
+  assert.deepEqual([...jobs.matchAll(/^ {6}- (?:uses|run): (.+)$/gm)].map((match) => match[1]), [
+    'actions/checkout@v7',
+    'actions/setup-node@v7',
+    'npm ci',
+    'npm test',
+    'npx astro check',
+  ]);
+  const setupNode = jobs.match(/- uses: actions\/setup-node@v7\n {8}with:\n((?: {10}.*\n)+)/)?.[1] ?? '';
+  assert.match(setupNode, /^ {10}node-version: 24$/m);
+  assert.match(setupNode, /^ {10}cache: npm$/m);
+
+  // deploy.yml runs the same job before building, so a red test never publishes.
+  const deploy = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.match(deploy, /^on:\n {2}push:\n {4}branches: \[master\]\n {2}workflow_dispatch:\n\n/m);
+  assert.match(deploy, /^permissions:\n {2}contents: read\n {2}pages: write\n {2}id-token: write\n\n/m);
+  const deployJobs = Object.fromEntries(
+    [...deploy.slice(deploy.indexOf('\njobs:\n')).matchAll(/^ {2}([\w-]+):\n((?: {4}.*\n|\n)*)/gm)]
+      .map((match) => [match[1], match[2]]),
+  );
+  assert.deepEqual(Object.keys(deployJobs), ['test', 'build', 'deploy']);
+  assert.match(deployJobs.test, /^ {4}uses: \.\/\.github\/workflows\/ci\.yml$/m);
+  assert.match(deployJobs.build, /^ {4}needs: test$/m);
+  assert.match(deployJobs.deploy, /^ {4}needs: build$/m);
+});

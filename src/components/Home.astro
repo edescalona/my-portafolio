@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import About from './About.astro';
+import Contact from './Contact.astro';
+import Courses from './Courses.astro';
+import Education from './Education.astro';
+import Experience from './Experience.astro';
+import FeaturedProjects from './FeaturedProjects.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Skills from './Skills.astro';
+import type { Content, Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  content: Content;
+}
+
+const { locale, content } = Astro.props;
+
+const sections = [
+  'about', 'projects', 'experience', 'skills', 'education', 'courses', 'contact',
+] as const;
+---
+
+<Base locale={locale} meta={content.meta}>
+  <Header locale={locale} ui={content.ui} sections={sections} />
+  <main class="mx-auto max-w-4xl px-4">
+    <Hero content={content} />
+    {sections.map((id) => (
+      <section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-16 py-12">
+        <h2 id={`${id}-title`} class="mb-6 text-2xl font-semibold">{content.ui[id]}</h2>
+        {id === 'about' && <About paragraphs={content.about} />}
+        {id === 'projects' && <FeaturedProjects projects={content.featured} />}
+        {id === 'experience' && <Experience jobs={content.experience} ui={content.ui} />}
+        {id === 'skills' && <Skills groups={content.skills} />}
+        {id === 'education' && <Education entries={content.education} ui={content.ui} />}
+        {id === 'courses' && <Courses courses={content.courses} ui={content.ui} />}
+        {id === 'contact' && <Contact />}
+      </section>
+    ))}
+  </main>
+</Base>

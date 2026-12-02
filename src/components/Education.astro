@@ -1,0 +1,25 @@
+---
+import type { Content } from '../i18n/types';
+
+interface Props {
+  entries: Content['education'];
+  ui: Content['ui'];
+}
+
+const { entries, ui } = Astro.props;
+---
+
+<div class="space-y-6">
+  {entries.map((entry) => (
+    <article>
+      <h3 class="text-lg font-semibold">{entry.degree}</h3>
+      <p class="font-medium text-accent dark:text-accent-soft">{entry.school}</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        <span>{entry.period.start} – {entry.period.end ?? ui.present}</span>
+        <span aria-hidden="true"> · </span>
+        <span>{entry.location}</span>
+      </p>
+      <p class="mt-2 text-sm leading-relaxed">{entry.summary}</p>
+    </article>
+  ))}
+</div>

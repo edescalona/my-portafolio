@@ -333,8 +333,8 @@ function cards(html) {
 
 test('seven featured cards', () => {
   const ids = [
-    'pos-fiserv', 'dte-sv', 'infile-digifact', 'superpaco-pos-offline',
-    'fevexpo', 'grain-portal', 'oca-contributions',
+    'oca-contributions', 'pos-fiserv', 'dte-sv', 'infile-digifact', 'superpaco-pos-offline',
+    'fevexpo', 'grain-portal',
   ];
   for (const html of Object.values(pages)) {
     const found = cards(html);

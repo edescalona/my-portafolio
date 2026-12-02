@@ -39,6 +39,22 @@ export const es = {
   ],
   featured: [
     {
+      id: 'oca-contributions',
+      title: 'Contribuciones a la OCA',
+      company: 'Binhex',
+      summary:
+        `${profile.oca.pullRequests} pull requests en ${profile.oca.repositories} repositorios `
+        + `(Odoo ${profile.oca.series}), incluyendo migraciones, nuevos módulos, correcciones y `
+        + 'mejoras en códigos de barras, TPV, logística, contabilidad, localización española (SII) '
+        + 'y redes sociales.',
+      tags: [
+        `${profile.oca.pullRequests} PR`,
+        `${profile.oca.repositories} repos`,
+        `Odoo ${profile.oca.series}`,
+      ],
+      link: profile.ocaPullsUrl,
+    },
+    {
       id: 'pos-fiserv',
       title: 'Pagos con tarjeta en TPV – Fiserv/First Data',
       company: 'Benditatech',
@@ -93,22 +109,6 @@ export const es = {
         'Extensión del portal para que productores y clientes consulten sus órdenes de compra y '
         + 'pedidos de venta con los viajes asociados, controlando qué información es visible.',
       tags: ['Odoo 17 Enterprise', 'portal'],
-    },
-    {
-      id: 'oca-contributions',
-      title: 'Contribuciones a la OCA',
-      company: 'Binhex',
-      summary:
-        `${profile.oca.pullRequests} pull requests en ${profile.oca.repositories} repositorios `
-        + `(Odoo ${profile.oca.series}), incluyendo migraciones, nuevos módulos, correcciones y `
-        + 'mejoras en códigos de barras, TPV, logística, contabilidad, localización española (SII) '
-        + 'y redes sociales.',
-      tags: [
-        `${profile.oca.pullRequests} PR`,
-        `${profile.oca.repositories} repos`,
-        `Odoo ${profile.oca.series}`,
-      ],
-      link: profile.ocaPullsUrl,
     },
   ],
   experience: [

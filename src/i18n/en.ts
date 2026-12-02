@@ -38,6 +38,21 @@ export const en = {
   ],
   featured: [
     {
+      id: 'oca-contributions',
+      title: 'OCA contributions',
+      company: 'Binhex',
+      summary:
+        `${profile.oca.pullRequests} pull requests across ${profile.oca.repositories} repositories `
+        + `(Odoo ${profile.oca.series}), including migrations, new modules, fixes and improvements `
+        + 'in barcodes, POS, logistics, accounting, Spanish localization (SII) and social media.',
+      tags: [
+        `${profile.oca.pullRequests} PRs`,
+        `${profile.oca.repositories} repos`,
+        `Odoo ${profile.oca.series}`,
+      ],
+      link: profile.ocaPullsUrl,
+    },
+    {
       id: 'pos-fiserv',
       title: 'Card payments in POS – Fiserv/First Data',
       company: 'Benditatech',
@@ -92,21 +107,6 @@ export const en = {
         'Portal extension allowing producers and customers to view their purchase and sales '
         + 'orders with associated trips, controlling which information is visible.',
       tags: ['Odoo 17 Enterprise', 'portal'],
-    },
-    {
-      id: 'oca-contributions',
-      title: 'OCA contributions',
-      company: 'Binhex',
-      summary:
-        `${profile.oca.pullRequests} pull requests across ${profile.oca.repositories} repositories `
-        + `(Odoo ${profile.oca.series}), including migrations, new modules, fixes and improvements `
-        + 'in barcodes, POS, logistics, accounting, Spanish localization (SII) and social media.',
-      tags: [
-        `${profile.oca.pullRequests} PRs`,
-        `${profile.oca.repositories} repos`,
-        `Odoo ${profile.oca.series}`,
-      ],
-      link: profile.ocaPullsUrl,
     },
   ],
   experience: [

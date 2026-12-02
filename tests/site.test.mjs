@@ -245,11 +245,15 @@ test('internal links under base', () => {
 });
 
 test('contact links and no phone', () => {
-  for (const html of Object.values(pages)) {
-    const hrefs = tags(section(html, 'contact'), 'a').map((attrs) => attrs.href);
+  const emailLabel = { en: 'Email', es: 'Correo' };
+  for (const [locale, html] of Object.entries(pages)) {
+    const contact = section(html, 'contact');
+    const hrefs = tags(contact, 'a').map((attrs) => attrs.href);
     assert.ok(hrefs.includes('mailto:ediliodaciel@gmail.com'));
     assert.ok(hrefs.includes('https://www.linkedin.com/in/edilio-escalona-almira-bb3241151'));
     assert.ok(hrefs.includes('https://github.com/edescalona'));
+    const labels = [...contact.matchAll(/<span\b[^>]*>([^<]*)<\/span>/g)].map((match) => match[1].trim());
+    assert.deepEqual(labels, [emailLabel[locale], 'LinkedIn', 'GitHub']);
   }
   // Nine or more digits in a row, spaced or not, read as a phone number. The test
   // never spells the real number, since this repository is public.

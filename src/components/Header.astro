@@ -1,0 +1,47 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import ThemeToggle from './ThemeToggle.astro';
+import type { Content, Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  ui: Content['ui'];
+  sections: readonly (keyof Content['ui'])[];
+}
+
+const { locale, ui, sections } = Astro.props;
+
+const languages: { locale: Locale; label: string }[] = [
+  { locale: 'en', label: 'EN' },
+  { locale: 'es', label: 'ES' },
+];
+---
+
+<header class="sticky top-0 z-10 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-950/90">
+  <div class="mx-auto flex max-w-4xl items-center gap-4 px-4 py-3">
+    <nav class="min-w-0 flex-1 overflow-x-auto">
+      <ul class="flex gap-4 whitespace-nowrap text-sm">
+        {sections.map((id) => (
+          <li><a href={`#${id}`} class="hover:underline">{ui[id]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div role="group" aria-label={ui.switchLanguage} class="flex shrink-0 items-center gap-1 text-sm">
+      {languages.map((language, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true">|</span>}
+          <a
+            href={getRelativeLocaleUrl(language.locale, '')}
+            hreflang={language.locale}
+            lang={language.locale}
+            aria-current={language.locale === locale ? 'page' : undefined}
+            class:list={['px-1', language.locale === locale ? 'font-semibold' : 'hover:underline']}
+          >
+            {language.label}
+          </a>
+        </>
+      ))}
+    </div>
+    <ThemeToggle label={ui.toggleTheme} />
+  </div>
+</header>

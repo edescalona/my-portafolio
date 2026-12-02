@@ -1,0 +1,14 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { FeaturedProject } from '../i18n/types';
+
+interface Props {
+  projects: FeaturedProject[];
+}
+
+const { projects } = Astro.props;
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  {projects.map((project) => <ProjectCard project={project} />)}
+</div>

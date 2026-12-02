@@ -18,11 +18,12 @@ export const es = {
     education: 'Formación',
     courses: 'Cursos',
     contact: 'Contacto',
+    email: 'Correo',
     downloadCv: 'Descargar CV',
     present: 'Presente',
     inProgress: 'En curso',
     completed: 'Completado',
-    toggleTheme: 'Cambiar modo oscuro',
+    toggleTheme: 'Activar o desactivar el modo oscuro',
     switchLanguage: 'Cambiar idioma',
     environment: 'Entorno',
   },
@@ -46,7 +47,7 @@ export const es = {
         + 'compra, anulación, reverso y consulta, y migración a Odoo 17. Proxy en el servidor para '
         + 'resolver la falta de soporte CORS de la pasarela y validación en QA con Visa crédito, '
         + 'Visa débito y Mastercard.',
-      tags: ['Odoo 16→17', 'OWL', 'REST', 'proxy CORS'],
+      tags: ['Odoo 16 → 17', 'OWL', 'REST', 'proxy CORS'],
     },
     {
       id: 'dte-sv',
@@ -68,10 +69,10 @@ export const es = {
     },
     {
       id: 'superpaco-pos-offline',
-      title: 'TPV con modo offline Superpaco',
+      title: 'TPV Superpaco con modo offline',
       company: 'Alaztisolutions',
       summary:
-        'Desarrollo de un TPV con modo offline para crear órdenes y facturas sin conexión y '
+        'Desarrollo de un TPV con modo offline para crear pedidos y facturas sin conexión y '
         + 'sincronizarlas después.',
       tags: ['Odoo 12', 'TPV', 'sincronización'],
     },
@@ -228,7 +229,7 @@ export const es = {
         {
           title: 'Punto de venta Superpaco (Odoo 12)',
           text:
-            'desarrollo de un TPV con modo offline para crear órdenes y facturas sin conexión y '
+            'desarrollo de un TPV con modo offline para crear pedidos y facturas sin conexión y '
             + 'sincronizarlas después.',
         },
         {
@@ -250,7 +251,7 @@ export const es = {
             + 'en más de 10 eventos, como Informática 2022 y Calidad 2022.',
         },
         {
-          title: 'Gestión de Patrimonio (Symfony, Doctrine, PostgreSQL)',
+          title: 'Gestión de patrimonio (Symfony, Doctrine, PostgreSQL)',
           text: 'sistema de gestión patrimonial para la Oficina del Historiador de La Habana.',
         },
       ],
@@ -299,8 +300,8 @@ export const es = {
       group: 'Integraciones',
       items: [
         'APIs REST y SOAP',
-        'pasarelas de pago (Fiserv, Getnet, Stripe, QPayPro)',
-        'facturación electrónica (INFILE, DIGIFACT, Hacienda El Salvador, SRI Ecuador)',
+        'Pasarelas de pago (Fiserv, Getnet, Stripe, QPayPro)',
+        'Facturación electrónica (INFILE, DIGIFACT, Hacienda El Salvador, SRI Ecuador)',
       ],
     },
     {
@@ -312,7 +313,7 @@ export const es = {
     },
     {
       group: 'Idiomas',
-      items: ['Español (nativo)', 'Inglés (medio)'],
+      items: ['Español (nativo)', 'Inglés (intermedio)'],
     },
   ],
   education: [
@@ -349,7 +350,7 @@ export const es = {
       provider: 'Udemy',
       status: 'completed',
       summary:
-        'Desarrollo asistido por IA con Claude Code: MCP servers, skills, comandos y hooks, '
+        'Desarrollo asistido por IA con Claude Code: servidores MCP, skills, comandos y hooks, '
         + 'orquestación de agentes en paralelo y despliegue a producción con rutinas automatizadas.',
     },
     {

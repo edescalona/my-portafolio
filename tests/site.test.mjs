@@ -418,7 +418,7 @@ test('courses from the cv', () => {
       ],
       completed: 'Completado',
       inProgress: 'En curso',
-      summary: 'Desarrollo asistido por IA con Claude Code: MCP servers, skills, comandos y hooks, '
+      summary: 'Desarrollo asistido por IA con Claude Code: servidores MCP, skills, comandos y hooks, '
         + 'orquestación de agentes en paralelo y despliegue a producción con rutinas automatizadas.',
     },
   };

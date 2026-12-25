@@ -34,9 +34,8 @@ Paths in the content files are written without the `/my-portafolio` base; the co
 ## CV downloads
 
 The download buttons serve `public/cv/CV_EDILIO_ESCALONA_ALMIRA_EN_WEB.pdf` (English) and
-`public/cv/CV_EDILIO_ESCALONA_ALMIRA_WEB.pdf` (Spanish). These are web copies of the CVs exported
-from FlowCV: the phone number is replaced by the portfolio URL. The originals, with the phone
-number, never go into this repository.
+`public/cv/CV_EDILIO_ESCALONA_ALMIRA_WEB.pdf` (Spanish). These are web copies of the CVs,
+without the phone number. The originals, with the phone number, never go into this repository.
 
 After every new FlowCV export:
 

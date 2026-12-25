@@ -18,7 +18,9 @@ const { jobs, ui } = Astro.props;
       ></span>
       <article data-company={job.company}>
         <h3 class="text-lg font-semibold">{job.role}</h3>
-        <p class="font-medium text-accent dark:text-accent-soft">{job.company}</p>
+        <p class="font-medium text-accent dark:text-accent-soft">
+          {job.engagement ? `${job.company} (${job.engagement})` : job.company}
+        </p>
         <p class="text-sm text-gray-600 dark:text-gray-400">
           <span>{job.period.start} – {job.period.end ?? ui.present}</span>
           <span aria-hidden="true"> · </span>

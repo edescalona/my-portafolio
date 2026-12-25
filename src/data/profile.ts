@@ -13,6 +13,6 @@ export const profile = {
   knowsAbout: [
     'Odoo', 'Python', 'JavaScript', 'PostgreSQL', 'OWL', 'OCA',
     'Payment gateway integration', 'Electronic invoicing',
-    'React', 'Next.js', 'Docker', 'n8n', 'REST APIs', 'SOAP',
+    'React', 'Next.js', 'Docker', 'AWS', 'n8n', 'REST APIs', 'SOAP',
   ],
 };

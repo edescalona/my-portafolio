@@ -133,7 +133,7 @@ test('person structured data', () => {
     assert.deepEqual(person.knowsAbout, [
       'Odoo', 'Python', 'JavaScript', 'PostgreSQL', 'OWL', 'OCA',
       'Payment gateway integration', 'Electronic invoicing',
-      'React', 'Next.js', 'Docker', 'n8n', 'REST APIs', 'SOAP',
+      'React', 'Next.js', 'Docker', 'AWS', 'n8n', 'REST APIs', 'SOAP',
     ]);
   }
 });
@@ -304,20 +304,20 @@ test('text-only hero without images', () => {
 
 test('about matches the cv summary', () => {
   const summary = {
-    en: 'Senior Odoo and Full Stack Developer with 10+ years in software development and 6+ years '
-      + 'specializing in Odoo (v12–19, Community and Enterprise): custom modules, migrations, '
-      + 'functional implementation and integrations. Experience with payment gateways (Fiserv, '
-      + 'Getnet, QPayPro) and e-invoicing for Ecuador, Guatemala, Panama and El Salvador. Active '
-      + 'OCA contributor with 100+ pull requests. Core stack: Python, JavaScript and PostgreSQL; '
-      + 'also React, Next.js, Symfony, Laravel, REST/SOAP APIs, Docker and n8n, with a background '
-      + 'in Java and .NET/C#.',
-    es: 'Desarrollador Odoo Senior y Full Stack con más de 10 años en desarrollo de software y más '
-      + 'de 6 años especializado en Odoo (v12–19, Community y Enterprise): módulos a medida, '
+    en: 'Senior Odoo and Full Stack Developer with over 10 years of experience in software '
+      + 'development, specializing in Odoo since 2020 (v12–20, Community and Enterprise): custom '
+      + 'modules, migrations, functional implementation and integrations. Experience with payment '
+      + 'gateways (Fiserv, Getnet, QPayPro, CyberSource) and electronic invoicing for Ecuador, '
+      + 'Guatemala, Panama and El Salvador. Active OCA contributor with over 100 pull requests. '
+      + 'Core stack: Python, JavaScript and PostgreSQL; also React, Next.js, Symfony, Laravel, '
+      + 'REST/SOAP APIs, Docker, AWS and n8n, with a background in Java and .NET/C#.',
+    es: 'Desarrollador Odoo Senior y Full Stack con más de 10 años en desarrollo de software y '
+      + 'especializado en Odoo desde 2020 (v12–20, Community y Enterprise): módulos a medida, '
       + 'migraciones, implementación funcional e integraciones. Experiencia en pasarelas de pago '
-      + '(Fiserv, Getnet, QPayPro) y facturación electrónica para Ecuador, Guatemala, Panamá y El '
-      + 'Salvador. Contribuidor activo de la OCA con más de 100 pull requests. Stack principal: '
-      + 'Python, JavaScript y PostgreSQL; también React, Next.js, Symfony, Laravel, APIs REST/SOAP, '
-      + 'Docker y n8n, con base en Java y .NET/C#.',
+      + '(Fiserv, Getnet, QPayPro, CyberSource) y facturación electrónica para Ecuador, Guatemala, '
+      + 'Panamá y El Salvador. Contribuidor activo de la OCA con más de 100 pull requests. Stack '
+      + 'principal: Python, JavaScript y PostgreSQL; también React, Next.js, Symfony, Laravel, APIs '
+      + 'REST/SOAP, Docker, AWS y n8n, con base en Java y .NET/C#.',
   };
   for (const [locale, html] of Object.entries(pages)) {
     const paragraphs = [...section(html, 'about').matchAll(/<p[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]);
@@ -371,14 +371,16 @@ test('experience order and present label', () => {
   const expected = {
     en: {
       roles: ['Senior Odoo Developer', 'Full Stack Developer'],
-      periods: ['11/2024 – Present', '10/2026 – Present', '12/2024 – 11/2025', '04/2022 – 01/2023',
+      engagements: ['(Contract)', '(Freelance)', '(Freelance)'],
+      periods: ['11/2024 – Present', '06/2025 – 12/2026', '12/2024 – 11/2025', '04/2022 – 01/2023',
         '01/2020 – 06/2023', '08/2018 – 11/2024', '08/2014 – 09/2017'],
       locations: ['Spain (Remote)', 'Guatemala (Remote)', 'Uruguay (Remote)', 'Ecuador (Remote)',
         'Ecuador (Remote)', 'Havana, Cuba', 'Havana, Cuba'],
     },
     es: {
       roles: ['Desarrollador Odoo Senior', 'Desarrollador Full Stack'],
-      periods: ['11/2024 – Presente', '10/2026 – Presente', '12/2024 – 11/2025', '04/2022 – 01/2023',
+      engagements: ['(Contrato)', '(Freelance)', '(Freelance)'],
+      periods: ['11/2024 – Presente', '06/2025 – 12/2026', '12/2024 – 11/2025', '04/2022 – 01/2023',
         '01/2020 – 06/2023', '08/2018 – 11/2024', '08/2014 – 09/2017'],
       locations: ['España (Remoto)', 'Guatemala (Remoto)', 'Uruguay (Remoto)', 'Ecuador (Remoto)',
         'Ecuador (Remoto)', 'La Habana, Cuba', 'La Habana, Cuba'],
@@ -392,57 +394,29 @@ test('experience order and present label', () => {
       const words = text(job[2]);
       const role = text(job[2].match(/<h3[^>]*>(.*?)<\/h3>/s)[1]);
       assert.equal(role, want.roles[index < 5 ? 0 : 1], `${job[1]}: role`);
-      assert.ok(words.includes(companies[index]), `${job[1]}: company`);
+      const company = [companies[index], want.engagements[index]].filter(Boolean).join(' ');
+      assert.ok(words.includes(company), `${job[1]}: company`);
       assert.ok(words.includes(want.periods[index]), `${job[1]}: period`);
       assert.ok(words.includes(want.locations[index]), `${job[1]}: location`);
     });
   }
 });
 
-test('courses from the cv', () => {
+test('only the postgraduate course', () => {
   const expected = {
-    en: {
-      titles: [
-        'n8n + MCP: Automation and Intelligent AI Agents',
-        'Postgraduate: Advanced Odoo for Developers',
-        'Claude Code: Complete Guide for Software Developers',
-        'React: From Zero to Expert',
-      ],
-      completed: 'Completed',
-      inProgress: 'In progress',
-      summary: 'AI-assisted development with Claude Code: MCP servers, skills, commands and hooks, '
-        + 'parallel agent orchestration and production deployment with automated routines.',
-    },
-    es: {
-      titles: [
-        'n8n + MCP: Automatización y agentes de IA inteligentes',
-        'Posgrado: Odoo Avanzado para Desarrolladores',
-        'Claude Code: Guía completa para desarrolladores de software',
-        'React: De cero a experto',
-      ],
-      completed: 'Completado',
-      inProgress: 'En curso',
-      summary: 'Desarrollo asistido por IA con Claude Code: servidores MCP, skills, comandos y hooks, '
-        + 'orquestación de agentes en paralelo y despliegue a producción con rutinas automatizadas.',
-    },
+    en: { title: 'Postgraduate: Advanced Odoo for Developers', completed: 'Completed' },
+    es: { title: 'Posgrado: Odoo Avanzado para Desarrolladores', completed: 'Completado' },
   };
   for (const [locale, html] of Object.entries(pages)) {
     const want = expected[locale];
-    const courses = section(html, 'courses');
-    assert.ok(!courses.includes('%'), 'no percentages');
-    assert.ok(!courses.includes('\u2060'), 'no word joiner');
-    assert.ok(!html.includes('FastAPI'), 'no FastAPI course');
-    const items = [...courses.matchAll(/<article\b[^>]*data-course[^>]*>(.*?)<\/article>/gs)].map((m) => m[1]);
-    assert.deepEqual(items.map((item) => text(item.match(/<h3[^>]*>(.*?)<\/h3>/s)[1])), want.titles);
-    for (const item of items) {
-      assert.ok(text(item).includes(want.completed));
-      assert.ok(!text(item).includes(want.inProgress));
-    }
-    const [n8n, , codeCourse, react] = items.map(text);
-    assert.ok(react.includes('09/2026 – 10/2026'));
-    for (const words of [n8n, codeCourse, react]) assert.ok(words.includes('Udemy'));
-    assert.ok(codeCourse.includes(want.summary));
-    assert.doesNotMatch(codeCourse, /\d{2}\/\d{4}/);
+    const items = [...section(html, 'courses').matchAll(/<article\b[^>]*data-course[^>]*>(.*?)<\/article>/gs)]
+      .map((match) => match[1]);
+    assert.equal(items.length, 1);
+    assert.equal(text(items[0].match(/<h3[^>]*>(.*?)<\/h3>/s)[1]), want.title);
+    const words = text(items[0]);
+    assert.ok(words.includes('DESOFT'));
+    assert.ok(words.includes('09/2023'));
+    assert.ok(words.includes(want.completed));
   }
 });
 
@@ -450,12 +424,12 @@ test('skills groups', () => {
   const expected = {
     en: {
       groups: ['Odoo', 'Programming Languages', 'Databases', 'DevOps & Tools', 'Integrations',
-        'Other Frameworks', 'Languages'],
+        'Other Frameworks', 'Applied AI', 'Languages'],
       sri: 'Ecuador SRI',
     },
     es: {
       groups: ['Odoo', 'Lenguajes', 'Bases de datos', 'DevOps y herramientas', 'Integraciones',
-        'Otros frameworks', 'Idiomas'],
+        'Otros frameworks', 'IA aplicada', 'Idiomas'],
       sri: 'SRI Ecuador',
     },
   };

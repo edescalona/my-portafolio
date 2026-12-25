@@ -29,13 +29,13 @@ export const es = {
   },
   headline: 'Desarrollador Odoo Senior · Full Stack',
   about: [
-    'Desarrollador Odoo Senior y Full Stack con más de 10 años en desarrollo de software y más '
-    + 'de 6 años especializado en Odoo (v12–19, Community y Enterprise): módulos a medida, '
+    'Desarrollador Odoo Senior y Full Stack con más de 10 años en desarrollo de software y '
+    + 'especializado en Odoo desde 2020 (v12–20, Community y Enterprise): módulos a medida, '
     + 'migraciones, implementación funcional e integraciones. Experiencia en pasarelas de pago '
-    + '(Fiserv, Getnet, QPayPro) y facturación electrónica para Ecuador, Guatemala, Panamá y '
-    + 'El Salvador. Contribuidor activo de la OCA con más de 100 pull requests. Stack principal: '
-    + 'Python, JavaScript y PostgreSQL; también React, Next.js, Symfony, Laravel, APIs '
-    + 'REST/SOAP, Docker y n8n, con base en Java y .NET/C#.',
+    + '(Fiserv, Getnet, QPayPro, CyberSource) y facturación electrónica para Ecuador, Guatemala, '
+    + 'Panamá y El Salvador. Contribuidor activo de la OCA con más de 100 pull requests. Stack '
+    + 'principal: Python, JavaScript y PostgreSQL; también React, Next.js, Symfony, Laravel, APIs '
+    + 'REST/SOAP, Docker, AWS y n8n, con base en Java y .NET/C#.',
   ],
   featured: [
     {
@@ -72,7 +72,7 @@ export const es = {
       summary:
         'Integración con el Ministerio de Hacienda de El Salvador para la emisión y transmisión '
         + 'de documentos tributarios electrónicos (DTE).',
-      tags: ['Odoo 18/19', 'Hacienda', 'DTE'],
+      tags: ['Odoo 18–20', 'Hacienda', 'DTE'],
     },
     {
       id: 'infile-digifact',
@@ -81,7 +81,7 @@ export const es = {
       summary:
         'Integración con los certificadores INFILE y DIGIFACT para la emisión de documentos '
         + 'tributarios electrónicos en Guatemala y Panamá.',
-      tags: ['Odoo 18/19', 'Guatemala', 'Panamá'],
+      tags: ['Odoo 18–20', 'Guatemala', 'Panamá'],
     },
     {
       id: 'superpaco-pos-offline',
@@ -115,10 +115,11 @@ export const es = {
     {
       role: 'Desarrollador Odoo Senior',
       company: 'Binhex',
+      engagement: 'Contrato',
       period: { start: '11/2024', end: null },
       location: 'España (Remoto)',
       items: [
-        { text: 'Desarrollo de módulos a medida en Odoo 16–19 (Community y Enterprise).' },
+        { text: 'Desarrollo de módulos a medida en Odoo 16–20 (Community y Enterprise).' },
         {
           text:
             'Implementación, configuración y acompañamiento al cliente en los módulos principales '
@@ -138,21 +139,24 @@ export const es = {
     {
       role: 'Desarrollador Odoo Senior',
       company: 'CITEL',
-      period: { start: '10/2026', end: null },
+      engagement: 'Freelance',
+      period: { start: '06/2025', end: '12/2026' },
       location: 'Guatemala (Remoto)',
       items: [
         {
-          title: 'Pasarela de pagos QPayPro (Odoo 18/19)',
-          text: 'integración del proveedor de pagos QPayPro para el procesamiento de cobros en línea.',
+          title: 'Pasarelas de pago QPayPro y CyberSource (Odoo 18–20)',
+          text:
+            'integración de los proveedores de pago QPayPro y CyberSource para el procesamiento de '
+            + 'cobros en línea.',
         },
         {
-          title: 'Facturación electrónica INFILE y DIGIFACT (Odoo 18/19)',
+          title: 'Facturación electrónica INFILE y DIGIFACT (Odoo 18–20)',
           text:
             'integración con los certificadores INFILE y DIGIFACT para la emisión de documentos '
             + 'tributarios electrónicos en Guatemala y Panamá.',
         },
         {
-          title: 'Facturación electrónica El Salvador (Odoo 18/19)',
+          title: 'Facturación electrónica El Salvador (Odoo 18–20)',
           text:
             'integración con el Ministerio de Hacienda de El Salvador para la emisión y '
             + 'transmisión de documentos tributarios electrónicos (DTE).',
@@ -162,6 +166,7 @@ export const es = {
     {
       role: 'Desarrollador Odoo Senior',
       company: 'Benditatech',
+      engagement: 'Freelance',
       period: { start: '12/2024', end: '11/2025' },
       location: 'Uruguay (Remoto)',
       items: [
@@ -279,7 +284,7 @@ export const es = {
   skills: [
     {
       group: 'Odoo',
-      items: ['v12–19 Community y Enterprise', 'ORM', 'OWL', 'QWeb/XML', 'OpenUpgrade', 'OCA'],
+      items: ['v12–20 Community y Enterprise', 'ORM', 'OWL', 'QWeb/XML', 'OpenUpgrade', 'OCA'],
     },
     {
       group: 'Lenguajes',
@@ -292,15 +297,15 @@ export const es = {
     {
       group: 'DevOps y herramientas',
       items: [
-        'Docker', 'Docker Compose', 'Doodba', 'Traefik', 'Git', 'GitHub Actions', 'pre-commit',
-        'Linux (Ubuntu)', 'macOS', 'Bash', 'n8n',
+        'AWS', 'Docker', 'Docker Compose', 'Doodba', 'Traefik', 'Git', 'GitHub Actions',
+        'pre-commit', 'Linux (Ubuntu)', 'macOS', 'Bash', 'n8n',
       ],
     },
     {
       group: 'Integraciones',
       items: [
         'APIs REST y SOAP',
-        'Pasarelas de pago (Fiserv, Getnet, Stripe, QPayPro)',
+        'Pasarelas de pago (Fiserv, Getnet, Stripe, QPayPro, CyberSource)',
         'Facturación electrónica (INFILE, DIGIFACT, Hacienda El Salvador, SRI Ecuador)',
       ],
     },
@@ -309,6 +314,13 @@ export const es = {
       items: [
         'Symfony', 'Laravel', 'ExtJS', 'Bootstrap', 'Tailwind CSS', 'React', 'Next.js', 'Angular',
         '.NET',
+      ],
+    },
+    {
+      group: 'IA aplicada',
+      items: [
+        'Codex', 'Claude Code', 'MCP (Model Context Protocol)', 'Agentes de IA con n8n',
+        'Integración con APIs de LLM',
       ],
     },
     {
@@ -329,14 +341,6 @@ export const es = {
   ],
   courses: [
     {
-      title: 'n8n + MCP: Automatización y agentes de IA inteligentes',
-      provider: 'Udemy',
-      start: '06/2026',
-      end: '07/2026',
-      status: 'completed',
-      summary: 'Automatización de flujos con n8n, integración de agentes de IA y servidores MCP.',
-    },
-    {
       title: 'Posgrado: Odoo Avanzado para Desarrolladores',
       provider: 'DESOFT, Centro de Formación Ramal para la Informática',
       start: '09/2023',
@@ -344,24 +348,6 @@ export const es = {
       summary:
         'Curso de posgrado presencial de 30 horas (2 créditos académicos) enfocado en desarrollo '
         + 'avanzado sobre Odoo. Aprobado con la máxima calificación (5/5).',
-    },
-    {
-      title: 'Claude Code: Guía completa para desarrolladores de software',
-      provider: 'Udemy',
-      status: 'completed',
-      summary:
-        'Desarrollo asistido por IA con Claude Code: servidores MCP, skills, comandos y hooks, '
-        + 'orquestación de agentes en paralelo y despliegue a producción con rutinas automatizadas.',
-    },
-    {
-      title: 'React: De cero a experto',
-      provider: 'Udemy',
-      start: '09/2026',
-      end: '10/2026',
-      status: 'completed',
-      summary:
-        'React en profundidad (Hooks, Redux, Context), stack MERN, autenticación con Google y '
-        + 'JWT, y pruebas unitarias y de integración.',
     },
   ],
   cvPdf: 'cv/CV_EDILIO_ESCALONA_ALMIRA_WEB.pdf',

@@ -5,6 +5,7 @@ export type Period = { start: string; end: string | null }; // 'MM/YYYY'; null =
 export type Experience = {
   role: string;
   company: string;
+  engagement?: string; // contract type, shown after the company
   period: Period;
   location: string;
   items: { title?: string; text: string }[]; // title = project name, shown in bold
